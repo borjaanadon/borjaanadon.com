@@ -45,7 +45,7 @@ const tr = (map, v, kind) => {
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 function readSheet() {
-  const params = JSON.stringify({ spreadsheetId: SHEET_ID, range: 'List!A1:N1000' }).replace(/"/g, '\\"');
+  const params = JSON.stringify({ spreadsheetId: SHEET_ID, range: 'List!A1:J1000' }).replace(/"/g, '\\"');
   const raw = execSync(`gws sheets spreadsheets values get --params "${params}" --format json`, { encoding: 'utf8', maxBuffer: 1e8 });
   return JSON.parse(raw.slice(raw.indexOf('{'))).values;
 }
@@ -87,8 +87,8 @@ async function main() {
   const [, ...rows] = readSheet();
   const seen = new Set();
   const books = rows.filter(r => r[0] && r[0].trim()).map(r => {
-    // A Título · B Autor · C Link · D Comprado? · E Estado · F Pilar · G Bloque · H Categoría · I Plan · J Orden · K Año leído · L Nota · M Opinión · N Aprendizajes
-    const [title, author, link, , estado, pillar, block, category, plan, , year, rating, opinion, learnings] = Array.from({ length: 14 }, (_, i) => (r[i] || '').trim());
+    // A Título · B Autor · C Link · D Comprado? · E Estado · F Pilar · G Bloque · H Categoría · I Plan · J Orden
+    const [title, author, link, , estado, pillar, block, category, plan] = Array.from({ length: 9 }, (_, i) => (r[i] || '').trim());
     const isbn = (link.match(/\/dp\/([0-9X]{10})/i) || [])[1] || '';
     let id = slug(title) || 'book';
     while (seen.has(id)) id += '-2';
@@ -99,8 +99,6 @@ async function main() {
       pillar: tr(PILLARS, pillar, 'Pilar'), block: tr(BLOCKS, block, 'Bloque'), category: tr(CATEGORIES, category, 'Categoría'),
       plan: PLANS[plan] || '',
       status: STATUS[estado] || 'toread',
-      year: year || '', rating: Number(rating) || 0,
-      opinion, learnings: learnings ? learnings.split(/\n+/).map(s => s.replace(/^[-•*]\s*/, '')).filter(Boolean) : [],
     };
   });
 

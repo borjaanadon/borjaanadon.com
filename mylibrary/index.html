@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My library · Borja Anadón</title>
-<meta name="description" content="Borja Anadón's library: the books I've read, the ones I'm reading and the ones waiting on the shelf, with my notes on each.">
+<meta name="description" content="Borja Anadón's library: the books I've read, the ones I'm reading and the ones waiting on the shelf.">
 <meta property="og:title" content="My library · Borja Anadón">
 <meta property="og:description" content="The books I've read, the ones I'm reading and the ones waiting on the shelf.">
 <meta property="og:url" content="https://borjaanadon.com/mylibrary/">
@@ -150,7 +150,6 @@ h1{
 .badge{position:absolute;left:6px;top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.18rem .4rem}
 .book .t{font-size:14px;font-weight:500;line-height:1.3;letter-spacing:-.006em;margin-top:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .book .a{font-size:13px;color:var(--muted);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.book .s{font-size:12px;letter-spacing:.1em;margin-top:.2rem}
 .empty{grid-column:1/-1;color:var(--muted);padding:2rem 0}
 .more{grid-column:1/-1;justify-self:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--ink);padding:.7rem 1.3rem;cursor:pointer}
 .more:hover{background:var(--ink);color:var(--paper)}
@@ -171,11 +170,6 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem 1.4rem;margin:0 0 1.5rem;font-size:14.5px}
 .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:.2em}
 .facts dd{margin:0}
-.dlg h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:400;margin:1.5rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--rule-soft)}
-.dlg .op{margin:0;white-space:pre-line}
-.dlg ul{margin:0;padding-left:1.1rem}
-.dlg li{margin:0 0 .4rem}
-.dlg .nonotes{color:var(--muted);margin:1.5rem 0 0;padding-top:1.1rem;border-top:1px solid var(--rule-soft)}
 .dlg .buy{display:inline-block;margin-top:1.6rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:13px}
 .dlg .buy:hover{border-bottom-color:var(--ink)}
 @media (max-width:620px){
@@ -205,7 +199,7 @@ footer a{color:inherit}
     <h1>My library</h1>
     <div class="intro">
       <p>A good personal library holds the books you want to read, not only the ones you have already read.<br>So this is all of it: what I've read, what I'm reading and what is still waiting on the shelf.</p>
-      <p class="note">Each book sits in one of the four pillars I build my life on: knowledge, spirituality, health and love. Open any book to see what I thought of it and what I took away.</p>
+      <p class="note">Each book sits in one of the four pillars I build my life on: knowledge, spirituality, health and love. Open any book to see where it sits and where to find it.</p>
     </div>
   </header>
 
@@ -228,7 +222,6 @@ footer a{color:inherit}
         <input id="q" type="search" placeholder="Search by title or author" aria-label="Search by title or author">
         <select id="sort" aria-label="Sort">
           <option value="recent">Recent</option>
-          <option value="rating">Top rated</option>
           <option value="title">Title</option>
           <option value="author">Author</option>
         </select>
@@ -264,7 +257,6 @@ footer a{color:inherit}
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
-  function stars(n){ return n ? '★★★★★'.slice(0,n) + '<span style="color:var(--rule)">' + '★★★★★'.slice(n) + '</span>' : ''; }
   function $(id){ return document.getElementById(id); }
 
   function coverHTML(b, extra){
@@ -293,8 +285,7 @@ footer a{color:inherit}
     l.sort(function(a,b){
       if(s === 'title') return a.title.localeCompare(b.title);
       if(s === 'author') return a.author.localeCompare(b.author) || a.title.localeCompare(b.title);
-      if(s === 'rating') return b.rating - a.rating || ORDER[a.status] - ORDER[b.status] || a._i - b._i;
-      return ORDER[a.status] - ORDER[b.status] || (b.year || '').localeCompare(a.year || '') || a._i - b._i;
+      return ORDER[a.status] - ORDER[b.status] || a._i - b._i;
     });
     return l;
   }
@@ -334,8 +325,7 @@ footer a{color:inherit}
     $('grid').innerHTML = list.slice(0, state.shown).map(function(b){
       var badge = b.status === 'reading' ? '<span class="badge">Reading</span>' : b.status === 'read' ? '<span class="badge">Read</span>' : '';
       return '<button class="book" data-id="' + esc(b.id) + '">' + coverHTML(b, badge) +
-        '<div class="t">' + esc(b.title) + '</div><div class="a">' + esc(b.author) + '</div>' +
-        (b.rating ? '<div class="s">' + stars(b.rating) + '</div>' : '') + '</button>';
+        '<div class="t">' + esc(b.title) + '</div><div class="a">' + esc(b.author) + '</div></button>';
     }).join('') + (list.length > state.shown ? '<button class="more" id="more">Show ' + Math.min(PAGE, list.length - state.shown) + ' more of ' + (list.length - state.shown) + '</button>' : '');
   }
 
@@ -343,18 +333,11 @@ footer a{color:inherit}
   function open(id, push){
     var b = byId[id]; if(!b) return;
     var facts = [['Status', LABEL[b.status]]];
-    if(b.year) facts.push(['Read in', esc(b.year)]);
-    if(b.rating) facts.push(['Rating', stars(b.rating)]);
     if(b.plan) facts.push(['Reading plan', esc(b.plan)]);
-    var notes = '';
-    if(b.opinion) notes += '<h3>My take</h3><p class="op">' + esc(b.opinion) + '</p>';
-    if(b.learnings.length) notes += '<h3>What I took away</h3><ul>' + b.learnings.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
-    if(!notes) notes = '<p class="nonotes">' + (b.status === 'toread' ? 'On my list. Notes will come once I have read it.' : b.status === 'reading' ? 'Reading it now. Notes will come when I finish.' : 'No notes yet.') + '</p>';
     $('dlg-body').innerHTML = coverHTML(b) +
       '<div><p class="path">' + [b.pillar, b.block, b.category].filter(Boolean).map(esc).join(' &rsaquo; ') + '</p>' +
       '<h2 id="dlg-title">' + esc(b.title) + '</h2><p class="by">' + esc(b.author) + '</p>' +
       '<dl class="facts">' + facts.map(function(f){ return '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>'; }).join('') + '</dl>' +
-      notes +
       (b.url ? '<a class="buy" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + (b.url.indexOf('amazon.') > -1 ? 'View on Amazon' : 'View book') + ' &#8599;</a>' : '') +
       '</div>';
     if(!$('dlg').open) $('dlg').showModal();
