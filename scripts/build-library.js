@@ -34,6 +34,7 @@ const CATEGORIES = {
 const PLANS = {
   'Humanidades - The Long Conversation': 'Humanities', 'Business - Founder Action Mode': 'Business',
   'Mentalidad - Amor Fati': 'Mindset', 'Historia de España - Plus Ultra': 'History of Spain',
+  'Historia de Roma - Imperium Sine Fine': 'History of Rome', 'Biografías - Dare Mighty Things': 'Biographies',
 };
 const STATUS = { 'Leído': 'read', 'Leyendo': 'reading' };
 
