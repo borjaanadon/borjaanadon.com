@@ -18,7 +18,7 @@ const BLOCKS = {
   'Negocio': 'Business', 'Humanidades': 'Humanities', 'Ciencia y tecnología': 'Science & tech', 'Cultura': 'Culture',
 };
 const CATEGORIES = {
-  'Familia y paternidad': 'Family & parenting', 'Comunicación y conflicto': 'Communication & conflict',
+  'Familia y paternidad': 'Family & parenting', 'Pareja y matrimonio': 'Couples & marriage', 'Comunicación y conflicto': 'Communication & conflict',
   'Religión y fe': 'Religion & faith', 'Sentido y propósito': 'Meaning & purpose', 'Filosofía práctica': 'Practical philosophy',
   'Mentalidad y carácter': 'Mindset & character', 'Hábitos y productividad personal': 'Habits & productivity',
   'Entrenamiento y deporte': 'Training & sport', 'Nutrición': 'Nutrition', 'Sueño y recuperación': 'Sleep & recovery',
@@ -35,6 +35,7 @@ const PLANS = {
   'Humanidades - The Long Conversation': 'Humanities', 'Business - Founder Action Mode': 'Business',
   'Mentalidad - Amor Fati': 'Mindset', 'Historia de España - Plus Ultra': 'History of Spain',
   'Historia de Roma - Imperium Sine Fine': 'History of Rome', 'Biografías - Dare Mighty Things': 'Biographies',
+  'Ideas - Psicología del comprador': 'Buyer psychology', 'Ideas - Incentivos y teoría de juegos': 'Game theory & incentives',
 };
 const STATUS = { 'Leído': 'read', 'Leyendo': 'reading' };
 
